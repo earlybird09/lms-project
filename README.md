@@ -1,16 +1,18 @@
-#  LearnHub LMS — Setup Guide
+# LearnHub LMS — Setup Guide
 
 A complete Udemy-inspired Learning Management System built with PHP, MySQL & Bootstrap 5.
 
 ---
 
-##  Quick Start (XAMPP / WAMP)
+## Quick Start (XAMPP / WAMP)
 
 ### Step 1 — Install XAMPP
+
 Download XAMPP from https://www.apachefriends.org/ (PHP 8.0+ recommended).
 Start **Apache** and **MySQL** from the XAMPP Control Panel.
 
 ### Step 2 — Copy project files
+
 ```
 Copy the /lms folder to:
   Windows: C:\xampp\htdocs\lms
@@ -19,13 +21,16 @@ Copy the /lms folder to:
 ```
 
 ### Step 3 — Create the database
+
 1. Open your browser → http://localhost/phpmyadmin
 2. Click **"New"** → create database named `lms_db`
 3. Select `lms_db` → click **"Import"** tab
 4. Choose the file `lms/database.sql` → click **"Go"**
 
 ### Step 4 — Configure database connection
+
 Open `/lms/includes/db.php` and update if needed:
+
 ```php
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');    // your MySQL username
@@ -34,33 +39,37 @@ define('DB_NAME', 'lms_db');
 ```
 
 ### Step 5 — Set upload permissions
+
 Make sure these folders are writable:
+
 ```
 /lms/uploads/thumbnails/
 /lms/uploads/videos/
 ```
+
 On Linux/macOS: `chmod 775 lms/uploads/thumbnails lms/uploads/videos`
 On Windows XAMPP: Usually writable by default.
 
 ### Step 6 — Visit the site!
+
 Open: **http://localhost/lms**
 
 ---
 
-##  Demo Login Credentials
+## Demo Login Credentials
 
-| Role       | Email                | Password    |
-|------------|----------------------|-------------|
-| Admin      | admin@lms.com        | password    |
-| Instructor | instructor@lms.com   | Pass@1234   |
-| Student    | student@lms.com      | Pass@1234   |
+| Role       | Email              | Password  |
+| ---------- | ------------------ | --------- |
+| Admin      | admin@lms.com      | password  |
+| Instructor | instructor@lms.com | Pass@1234 |
+| Student    | student@lms.com    | Pass@1234 |
 
 > **Note:** The admin password hash in the SQL uses `password` (Laravel's default test hash).
 > For production, update admin password immediately via phpMyAdmin.
 
 ---
 
-##  Project Structure
+## Project Structure
 
 ```
 /lms
@@ -120,9 +129,10 @@ Open: **http://localhost/lms**
 
 ---
 
-##  Features Implemented
+## Features Implemented
 
-###  Authentication
+### Authentication
+
 - [x] Registration (student & instructor)
 - [x] Login/logout with session
 - [x] bcrypt password hashing
@@ -130,7 +140,8 @@ Open: **http://localhost/lms**
 - [x] CSRF protection on all forms
 - [x] Account blocking
 
-###  Student Features
+### Student Features
+
 - [x] Browse & search courses
 - [x] Filter by category, price, level, sort
 - [x] View course details
@@ -143,7 +154,8 @@ Open: **http://localhost/lms**
 - [x] Wishlist (AJAX toggle)
 - [x] Coupon/discount at checkout
 
-###  Instructor Features
+### Instructor Features
+
 - [x] Instructor dashboard
 - [x] Create/edit/delete courses
 - [x] Upload course thumbnails
@@ -153,7 +165,8 @@ Open: **http://localhost/lms**
 - [x] Earnings overview (70% cut)
 - [x] Monthly revenue chart
 
-###  Admin Panel
+### Admin Panel
+
 - [x] Platform statistics dashboard
 - [x] Approve / reject / unpublish courses
 - [x] Feature/unfeature courses
@@ -161,7 +174,8 @@ Open: **http://localhost/lms**
 - [x] Manage categories (CRUD)
 - [x] Manage coupon codes (CRUD)
 
-###  Technical
+### Technical
+
 - [x] Prepared statements (SQL injection safe)
 - [x] XSS protection (htmlspecialchars everywhere)
 - [x] CSRF tokens on all POST forms
@@ -173,7 +187,8 @@ Open: **http://localhost/lms**
 
 ---
 
-##  UI Highlights
+## UI Highlights
+
 - Udemy-inspired course cards
 - Purple accent colour scheme
 - Sticky enrollment card on course pages
@@ -184,27 +199,31 @@ Open: **http://localhost/lms**
 
 ---
 
-##  Customization Tips
+## Customization Tips
 
 ### Change platform name
+
 Search and replace `LearnHub` across all PHP files.
 
 ### Change accent colour
+
 In `/assets/css/main.css`, update:
+
 ```css
---accent: #a435f0;  /* change to any hex */
+--accent: #a435f0; /* change to any hex */
 ```
 
 ### Enable real payments
+
 Replace the instant enrollment in `/student/enroll.php` with a
 payment gateway (Razorpay, PayPal, Stripe) before redirecting.
 
 ### Change instructor revenue split
+
 In `/instructor/earnings.php`, update the `0.70` multiplier.
 
----
+## Production Checklist
 
-##  Production Checklist
 - [ ] Change default admin password
 - [ ] Set `display_errors = Off` in php.ini
 - [ ] Use HTTPS (SSL certificate)
@@ -214,11 +233,14 @@ In `/instructor/earnings.php`, update the `0.70` multiplier.
 - [ ] Set up email notifications (PHPMailer)
 - [ ] Configure regular database backups
 
----
+## Dependencies (all CDN, no npm needed)
 
-##  Dependencies (all CDN, no npm needed)
 - Bootstrap 5.3.3
 - Bootstrap Icons 1.11.3
 - Google Fonts (Plus Jakarta Sans + Sora)
 
-No Composer, no npm, no build step required! 
+# No Composer, no npm, no build step required!
+
+# LearningManagementSystem
+
+LMS is a web-based platform designed to manage, deliver, and track online education and training programs. It allows students to access courses, watch lessons, complete assignments, take quizzes, and monitor their learning progress, while instructors and administrators can manage courses, students, attendance, payments, and educational content.
